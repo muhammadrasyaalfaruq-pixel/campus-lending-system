@@ -2,11 +2,13 @@ import io
 import os
 from datetime import date, datetime, timedelta
 from typing import List
+from uuid import uuid4
 
 import qrcode
 from fastapi import APIRouter, Depends, Form, Request, HTTPException
 from fastapi.responses import HTMLResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.templating import Jinja2Templates
+from starlette.datastructures import FormData
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.styles import getSampleStyleSheet
@@ -28,6 +30,22 @@ def current_user(request: Request, db: Session) -> User | None:
     if not user_data:
         return None
     return db.get(User, user_data["id"])
+
+
+def parse_requested_quantities(item_ids: List[int], form_data: FormData) -> List[tuple[int, int]]:
+    if len(set(item_ids)) != len(item_ids):
+        raise HTTPException(status_code=400, detail="Item yang sama tidak boleh dipilih lebih dari sekali.")
+
+    requested_items = []
+    for item_id in item_ids:
+        try:
+            quantity = int(form_data.get(f"quantity_{item_id}", ""))
+        except (TypeError, ValueError):
+            raise HTTPException(status_code=400, detail="Jumlah pinjaman tidak valid.")
+        if quantity <= 0:
+            raise HTTPException(status_code=400, detail="Jumlah pinjaman harus lebih dari nol.")
+        requested_items.append((item_id, quantity))
+    return requested_items
 
 
 @router.get("/loans/my", response_class=HTMLResponse)
@@ -158,7 +176,6 @@ async def loan_form(request: Request, db: Session = Depends(get_db)):
 async def submit_loan(
     request: Request,
     item_ids: List[int] = Form(...),
-    quantities: List[int] = Form(...),
     purpose: str = Form(...),
     db: Session = Depends(get_db),
 ):
@@ -170,10 +187,22 @@ async def submit_loan(
     if active.count() >= MAX_ACTIVE_LOANS:
         raise HTTPException(status_code=400, detail="Melebihi batas pinjaman aktif.")
 
-    # Build loan details
+    requested_items = parse_requested_quantities(item_ids, await request.form())
+
+    # Lock inventory rows in a consistent order so concurrent requests cannot oversell stock.
+    items_by_id = {
+        item.id: item
+        for item in (
+            db.query(Item)
+            .filter(Item.id.in_(item_ids))
+            .order_by(Item.id)
+            .with_for_update()
+            .all()
+        )
+    }
     details = []
-    for item_id, qty in zip(item_ids, quantities):
-        item = db.get(Item, item_id)
+    for item_id, qty in requested_items:
+        item = items_by_id.get(item_id)
         if not item or item.available_stock < qty:
             raise HTTPException(status_code=400, detail=f"Stok tidak cukup untuk {item.name if item else 'item'}.")
         details.append((item, qty))
@@ -181,7 +210,7 @@ async def submit_loan(
     # Create loan record
     loan = Loan(
         user_id=user.id,
-        loan_code=f"LN{datetime.utcnow().strftime('%Y%m%d%H%M%S')}{user.id}",
+        loan_code=f"LN{datetime.utcnow().strftime('%Y%m%d%H%M%S')}{user.id}{uuid4().hex[:6].upper()}",
         purpose=purpose,
         borrow_date=date.today(),
         due_date=date.today() + timedelta(days=7),

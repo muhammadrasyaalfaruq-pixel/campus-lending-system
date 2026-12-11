@@ -34,7 +34,7 @@
                                 </td>
                                 <td><span class="badge badge-soft-primary">{{ item.category.name }}</span></td>
                                 <td><span class="text-success fw-semibold">{{ item.available_stock }} unit</span></td>
-                                <td><input class="form-control form-control-sm" type="number" name="quantities" value="1" min="1" max="{{ item.available_stock }}" style="width: 90px;"></td>
+                                <td><input class="form-control form-control-sm" type="number" name="quantity_{{ item.id }}" value="1" min="1" max="{{ item.available_stock }}" style="width: 90px;"></td>
                             </tr>
                             {% else %}
                             <tr><td colspan="5" class="text-center py-5 text-muted">Belum ada alat tersedia.</td></tr>
