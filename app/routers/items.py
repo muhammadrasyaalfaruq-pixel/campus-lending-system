@@ -6,10 +6,11 @@ from fastapi import APIRouter, Depends, File, Form, Request, UploadFile
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from PIL import Image, UnidentifiedImageError
+from sqlalchemy import func
 from sqlalchemy.orm import Session, joinedload
 
 from app.database import get_db
-from app.models.entities import Category, Item
+from app.models.entities import Category, Item, Loan, LoanDetail
 
 router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
@@ -191,7 +192,24 @@ async def update_item(
         return redirect
     item = db.get(Item, item_id)
     duplicate = db.query(Item).filter(Item.code == code.strip().upper(), Item.id != item_id).first()
-    if not item or duplicate or total_stock < 0 or available_stock < 0 or available_stock > total_stock or not db.get(Category, category_id):
+    if not item:
+        return RedirectResponse("/admin/items", status_code=303)
+    reserved_stock = (
+        db.query(func.coalesce(func.sum(LoanDetail.quantity - LoanDetail.returned_quantity), 0))
+        .join(Loan, Loan.id == LoanDetail.loan_id)
+        .filter(
+            LoanDetail.item_id == item_id,
+            Loan.status.in_(["pending", "approved", "borrowed", "overdue"]),
+        )
+        .scalar()
+    )
+    if (
+        duplicate
+        or total_stock < 0
+        or available_stock < 0
+        or available_stock + reserved_stock > total_stock
+        or not db.get(Category, category_id)
+    ):
         return RedirectResponse("/admin/items", status_code=303)
     try:
         new_image = save_image(image)
