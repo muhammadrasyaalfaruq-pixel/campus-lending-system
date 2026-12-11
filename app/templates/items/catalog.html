@@ -1,12 +1,16 @@
 {% extends "base.html" %}
-{% block title %}Katalog Alat - PinjamKampus{% endblock %}
+{% block title %}Katalog Alat - PinjamKampus UCA{% endblock %}
 {% block content %}
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-    <div>
-        <h1 class="h3 mb-1">Katalog Alat</h1>
-        <p class="text-muted mb-0">Pilih alat yang tersedia dan ajukan peminjaman secara langsung.</p>
+<div class="catalog-heading mb-4">
+    <div class="catalog-heading-copy">
+        <span class="catalog-eyebrow">
+            <img src="/static/images/uca-logo.png" alt="">
+            <span>Fasilitas Universitas Cendekia Abditama</span>
+        </span>
+        <h1>Katalog Alat Kampus</h1>
+        <p>Pilih perlengkapan yang tersedia untuk kegiatan kuliah, penelitian, dan aktivitas kampus.</p>
     </div>
-    <div class="d-flex gap-2">
+    <div class="catalog-actions">
         {% if request.session.get("user") and request.session.get("user", {}).get("role") != "admin" %}
         <a class="btn btn-primary-modern d-inline-flex align-items-center gap-2" href="/loans/request">
             <i class="bi bi-cart-plus"></i>
@@ -22,9 +26,18 @@
     </div>
 </div>
 
-<div class="mb-4 d-flex gap-2 flex-wrap">
-    <a class="btn btn-sm {% if not selected_category %}btn-primary{% else %}btn-outline-primary{% endif %}" href="/items">Semua</a>
-    {% for category in categories %}<a class="btn btn-sm {% if selected_category == category.id %}btn-primary{% else %}btn-outline-primary{% endif %}" href="/items?category={{ category.id }}">{{ category.name }}</a>{% endfor %}
+<div class="catalog-filter-bar mb-4">
+    <div class="catalog-filters" role="group" aria-label="Filter kategori alat">
+        <a class="catalog-filter {% if not selected_category %}active{% endif %}" href="/items" {% if not selected_category %}aria-current="page"{% endif %}>
+            <i class="bi bi-grid"></i>Semua
+        </a>
+        {% for category in categories %}
+        <a class="catalog-filter {% if selected_category == category.id %}active{% endif %}" href="/items?category={{ category.id }}" {% if selected_category == category.id %}aria-current="page"{% endif %}>
+            {{ category.name }}
+        </a>
+        {% endfor %}
+    </div>
+    <span class="catalog-count"><i class="bi bi-boxes"></i>{{ items|length }} jenis alat</span>
 </div>
 
 <div class="row g-4">
@@ -41,18 +54,18 @@
                 <p class="small text-muted mb-3">{{ item.description or "Belum ada deskripsi." }}</p>
                 <div class="mt-auto d-flex justify-content-between align-items-center gap-2">
                     <span class="small {% if item.available_stock > 0 %}text-success{% else %}text-danger{% endif %} fw-semibold"><i class="bi bi-boxes me-1"></i>{{ item.available_stock }} tersedia</span>
-                    <span class="badge text-bg-secondary">{{ item.condition }}</span>
+                    <span class="badge badge-soft-secondary">{{ item.condition }}</span>
                 </div>
                 {% if request.session.get("user", {}).get("role") == "user" and item.available_stock > 0 %}
                 <a href="/loans/request" class="btn btn-sm btn-primary-modern w-100 mt-3">Ajukan Pinjaman</a>
                 {% elif not request.session.get("user") and item.available_stock > 0 %}
-                <a href="/auth/login" class="btn btn-sm btn-outline-primary w-100 mt-3">Login untuk Meminjam</a>
+                <a href="/auth/login" class="btn btn-sm catalog-login-btn w-100 mt-3">Login untuk Meminjam</a>
                 {% endif %}
             </div>
         </div>
     </div>
 {% else %}
-    <div class="col"><div class="alert alert-info">Belum ada alat pada katalog.</div></div>
+    <div class="col"><div class="catalog-empty"><i class="bi bi-box-seam"></i><strong>Belum ada alat pada katalog.</strong><span>Coba pilih kategori lain atau kembali lagi nanti.</span></div></div>
 {% endfor %}
 </div>
 {% endblock %}

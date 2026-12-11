@@ -1,24 +1,47 @@
 {% extends "base.html" %}
 
-{% block title %}Beranda - PinjamKampus{% endblock %}
+{% block title %}Beranda - PinjamKampus UCA{% endblock %}
 
 {% block content %}
-<section class="hero-gradient p-5 mb-5 text-white shadow-lg">
-    <div class="row align-items-center py-4">
+<section class="hero-gradient campus-hero p-4 p-lg-5 mb-5 text-white shadow-lg">
+    <div class="row align-items-center py-3 py-lg-4">
         <div class="col-lg-7">
-            <span class="hero-badge mb-3"><i class="bi bi-stars me-1 text-warning"></i> Platform Peminjaman Terintegrasi</span>
-            <h1 class="display-4 fw-bold tracking-tight">Pinjam alat kampus jadi jauh lebih mudah.</h1>
-            <p class="lead mt-3 text-white-50">Cari perlengkapan lab, multimedia, dan kegiatan kampus langsung dari genggaman. Ajukan online, pantau status transparan.</p>
+            <span class="hero-badge mb-3"><i class="bi bi-building me-1 text-warning"></i> Universitas Cendekia Abditama</span>
+            <h1 class="display-4 fw-bold tracking-tight">Fasilitas kampus, lebih mudah dipinjam.</h1>
+            <p class="lead mt-3 text-white-50">PinjamKampus membantu mahasiswa dan civitas akademika menemukan perlengkapan, mengajukan peminjaman, dan memantau statusnya dalam satu tempat.</p>
             <div class="mt-4 d-flex gap-3 flex-wrap">
                 <a href="/items" class="btn btn-light btn-lg text-primary fw-semibold px-4 shadow-sm"><i class="bi bi-search me-2"></i>Eksplor Katalog</a>
                 {% if not request.session.get("user") %}
                 <a href="/auth/register" class="btn btn-outline-light btn-lg px-4">Daftar Akun</a>
                 {% endif %}
             </div>
+            <a class="campus-official-link mt-4" href="https://uca.ac.id/" target="_blank" rel="noopener noreferrer">
+                Kenali Universitas Cendekia Abditama <i class="bi bi-arrow-up-right"></i>
+            </a>
         </div>
-        <div class="col-lg-5 text-center d-none d-lg-block">
-            <div class="p-5 bg-white bg-opacity-10 rounded-circle d-inline-flex border border-white border-opacity-10">
-                <i class="bi bi-box-seam" style="font-size: 8rem; color: #a5b4fc;"></i>
+        <div class="col-lg-5 mt-4 mt-lg-0">
+            <div class="campus-hero-art">
+                <img src="/static/images/uca-campus-photo.png" alt="Gedung kampus Universitas Cendekia Abditama">
+                <div class="campus-art-caption">
+                    <span class="campus-art-icon"><i class="bi bi-mortarboard-fill"></i></span>
+                    <span><strong>Gedung Kampus UCA</strong><small>Universitas Cendekia Abditama</small></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="campus-intro card-modern p-4 p-lg-5 mb-5">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="section-eyebrow"><i class="bi bi-buildings me-2"></i>Terhubung dengan kampus</span>
+            <h2 class="h3 fw-bold mt-2 mb-2">Satu akses untuk kebutuhan fasilitas UCA.</h2>
+            <p class="text-muted mb-0">Dari perlengkapan laboratorium hingga kebutuhan kegiatan mahasiswa, PinjamKampus membuat proses peminjaman lebih praktis dan informasinya mudah diikuti.</p>
+        </div>
+        <div class="col-lg-5">
+            <div class="campus-address">
+                <span class="campus-address-icon"><i class="bi bi-geo-alt-fill"></i></span>
+                <span><strong>Universitas Cendekia Abditama</strong><small>Jl. Islamic Raya, Kelapa Dua, Kabupaten Tangerang, Banten 15811</small></span>
             </div>
         </div>
     </div>
@@ -45,7 +68,7 @@
                     <i class="bi bi-lightning-charge"></i>
                 </div>
                 <h5 class="fw-bold">Pengajuan Kilat</h5>
-                <p class="text-muted mb-0">Hanya perlu tentukan tanggal pinjam dan tujuan, permohonan langsung masuk ke admin.</p>
+                <p class="text-muted mb-0">Pilih perlengkapan dan jumlah yang dibutuhkan, lalu kirim tujuan peminjaman ke admin.</p>
             </div>
         </div>
         <div class="col-md-4">
