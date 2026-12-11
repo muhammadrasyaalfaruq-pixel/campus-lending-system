@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" fill="none">
+  <title>Ilustrasi kampus Universitas Cendekia Abditama</title>
+  <ellipse cx="382" cy="454" rx="326" ry="27" fill="#062F25" fill-opacity=".16"/>
+  <path d="M66 455c68-27 121-37 194-26 83 13 145 22 230 8 62-10 115-2 204 18" stroke="#E8C36E" stroke-width="8" stroke-linecap="round"/>
+  <path d="M323 455 377 357h16l62 98" fill="#E8C36E" fill-opacity=".5"/>
+  <path d="M340 455 384 375l49 80" fill="#F5E9C9" fill-opacity=".75"/>
+  <path d="M117 245h190v204H117z" fill="#F5F1E5"/>
+  <path d="M103 245 212 183l109 62H103Z" fill="#D8AE53"/>
+  <path d="M119 255h186v16H119z" fill="#C79537"/>
+  <path d="M131 286h161v163H131z" fill="#E4E0D3"/>
+  <path d="M149 304h35v43h-35zm63 0h35v43h-35zm-63 66h35v43h-35zm63 0h35v43h-35z" fill="#397A60"/>
+  <path d="M255 368h24v81h-24z" fill="#B78838"/>
+  <path d="M288 448V176l94-72 95 72v272H288Z" fill="#F8F5EC"/>
+  <path d="m272 180 110-91 111 91H272Z" fill="#D8AE53"/>
+  <path d="M288 180h189v18H288z" fill="#B98D3B"/>
+  <path d="M308 211h149v237H308z" fill="#E8E4D9"/>
+  <path d="M329 222h107v53H329z" fill="#0B6848"/>
+  <path d="M329 222h107v11H329z" fill="#E8C36E"/>
+  <path d="M346 245h73v30h-73z" fill="#DCEBE1"/>
+  <path d="M326 296h32v43h-32zm69 0h32v43h-32zm-69 64h32v43h-32zm69 0h32v43h-32z" fill="#397A60"/>
+  <path d="M365 389h38v59h-38z" fill="#0B6848"/>
+  <path d="M365 389h38v8h-38z" fill="#D8AE53"/>
+  <path d="M449 258h159v191H449z" fill="#F5F1E5"/>
+  <path d="m436 258 92-58 94 58H436Z" fill="#D8AE53"/>
+  <path d="M451 269h154v15H451z" fill="#C79537"/>
+  <path d="M468 303h31v43h-31zm61 0h31v43h-31zm-61 66h31v43h-31zm61 0h31v43h-31z" fill="#397A60"/>
+  <path d="M575 303h18v140h-18z" fill="#DCEBE1"/>
+  <path d="M92 449h548" stroke="#0B6848" stroke-opacity=".22" stroke-width="5" stroke-linecap="round"/>
+  <g>
+    <path d="M69 443h50l-25-91-25 91Z" fill="#236A4D"/>
+    <path d="M77 443h34l-17-62-17 62Z" fill="#39835F"/>
+    <path d="M87 443h14v19H87z" fill="#8C713B"/>
+    <path d="M628 444h50l-25-93-25 93Z" fill="#236A4D"/>
+    <path d="M636 444h34l-17-65-17 65Z" fill="#39835F"/>
+    <path d="M646 444h14v19h-14z" fill="#8C713B"/>
+  </g>
+  <g fill="#E8C36E">
+    <circle cx="92" cy="342" r="5"/>
+    <circle cx="652" cy="341" r="5"/>
+    <circle cx="165" cy="452" r="4"/>
+    <circle cx="582" cy="452" r="4"/>
+  </g>
+</svg>

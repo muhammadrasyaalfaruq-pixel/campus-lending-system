@@ -207,10 +207,11 @@ async def update_item(
         duplicate
         or total_stock < 0
         or available_stock < 0
-        or available_stock + reserved_stock > total_stock
         or not db.get(Category, category_id)
     ):
         return RedirectResponse("/admin/items", status_code=303)
+    if available_stock + reserved_stock > total_stock:
+        return RedirectResponse("/admin/items?error=stock_reserved", status_code=303)
     try:
         new_image = save_image(image)
     except ValueError:
